@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChinaStay Partner Portal - Vendor Enrollment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --primary-blue: #1e40af;
+            --accent-cyan: #06b6d4;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-navy);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Hero Background Image with Overlay */
+        .hero-bg {
+            background-image: 
+                linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.85) 50%, rgba(15, 23, 42, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1537531383496-f4749b8032cf?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Section Backgrounds */
+        .section-bg-shanghai {
+            background-image: 
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)),
+                url('https://images.unsplash.com/photo-1548919973-5cef591cdbc9?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-bg-greatwall {
+            background-image: 
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95)),
+                url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .section-bg-landscape {
+            background-image: 
+                linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.88)),
+                url('https://images.unsplash.com/photo-1518003490197-25e6ae29e145?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(6, 182, 212, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(6, 182, 212, 0.1);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 40px rgba(6, 182, 212, 0.4);
+        }
+
+        .input-field {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+            outline: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .float {
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        .onboarding-step {
+            display: none;
+        }
+        
+        .onboarding-step.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-cyan) 0%, #3b82f6 100%);
+            transition: width 0.5s ease;
+        }
+
+        /* Image Loading States */
+        .img-loading {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         ZONE 1: NAVIGATION (Glass effect on scroll)
+         ============================================ -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-cyan-500/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-xl flex items-center justify-center glow-cyan">
+                    <i data-lucide="building-2" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-tight">ChinaStay</span>
+                    <span class="block text-xs text-cyan-400 font-medium tracking-wider">PARTNER PORTAL</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#benefits" class="text-sm text-blue-200 hover:text-cyan-400 transition-colors">Benefits</a>
+                <a href="#how-it-works" class="text-sm text-blue-200 hover:text-cyan-400 transition-colors">How It Works</a>
+                <a href="#requirements" class="text-sm text-blue-200 hover:text-cyan-400 transition-colors">Requirements</a>
+                <div class="h-4 w-px bg-blue-700"></div>
+                <button onclick="scrollToLogin()" class="text-sm text-cyan-400 hover:text-cyan-300 font-medium">
+                    Existing Partner? Login
+                </button>
+                <button onclick="startOnboarding()" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-white rounded-lg font-semibold text-sm transition-all">
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         ZONE 2: HERO SECTION WITH BACKGROUND IMAGE
+         Using Unsplash: Shanghai/China cityscape
+         ============================================ -->
+    <section class="relative min-h-screen flex items-center pt-20 hero-bg overflow-hidden">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-32 left-10 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl float"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl float" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-5 gap-12 items-center relative z-10 w-full">
+            <!-- Left Content -->
+            <div class="lg:col-span-3 space-y-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel border border-cyan-500/20">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full pulse-ring"></span>
+                    <span class="text-sm text-cyan-200">Accepting applications for Q2 2026</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight text-glow">
+                    Monetize Your
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">Chinese Property</span>
+                    or Experience
+                </h1>
+                
+                <p class="text-xl text-blue-100/90 max-w-2xl leading-relaxed drop-shadow-lg">
+                    Join China's premier international hospitality platform. We handle marketing, payments in 135 currencies, and guest communication—<span class="text-cyan-400 font-semibold">you focus on hosting</span>.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="startOnboarding()" class="px-8 py-4 btn-primary rounded-xl font-bold text-lg flex items-center gap-2 shadow-2xl">
+                        Start Application
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="scrollToCalculator()" class="px-8 py-4 glass-panel rounded-xl font-semibold text-lg hover:bg-white/5 transition-all flex items-center gap-2 border border-cyan-500/20">
+                        <i data-lucide="calculator" class="w-5 h-5 text-cyan-400"></i>
+                        Earnings Calculator
+                    </button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="flex items-center gap-8 pt-6 border-t border-white/10 backdrop-blur-sm">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400"></i>
+                        <span class="text-sm text-blue-100 font-medium">Licensed & Bonded</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="banknote" class="w-5 h-5 text-cyan-400"></i>
+                        <span class="text-sm text-blue-100 font-medium">Weekly Payouts</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="headphones" class="w-5 h-5 text-cyan-400"></i>
+                        <span class="text-sm text-blue-100 font-medium">24/7 Partner Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right - Vendor Login Card -->
+            <div class="lg:col-span-2" id="vendor-login">
+                <div class="glass-panel rounded-2xl p-8 border border-cyan-500/20 shadow-2xl bg-blue-900/40 backdrop-blur-xl">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Partner Login</h3>
+                        <p class="text-sm text-blue-300">Access your dashboard & analytics</p>
+                    </div>
+
+                    <form class="space-y-5" onsubmit="handleLogin(event)">
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Business Email</label>
+                            <div class="relative">
+                                <i data-lucide="mail" class="absolute left-4 top-3.5 w-5 h-5 text-cyan-600"></i>
+                                <input type="email" required class="input-field w-full pl-12 pr-4 py-3.5 rounded-xl text-white placeholder-blue-400/50" placeholder="partner@company.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Password</label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="absolute left-4 top-3.5 w-5 h-5 text-cyan-600"></i>
+                                <input type="password" required class="input-field w-full pl-12 pr-4 py-3.5 rounded-xl text-white" placeholder="••••••••">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-sm">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded border-cyan-500/30 bg-blue-950/50 text-cyan-500 focus:ring-cyan-500">
+                                <span class="text-blue-300">Keep me signed in</span>
+                            </label>
+                            <a href="#" class="text-cyan-400 hover:text-cyan-300">Reset password?</a>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 btn-primary rounded-xl font-bold text-lg shadow-lg">
+                            Access Dashboard
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-6 border-t border-white/10 text-center">
+                        <p class="text-sm text-blue-300 mb-3">New to ChinaStay?</p>
+                        <button onclick="startOnboarding()" class="text-cyan-400 hover:text-cyan-300 font-semibold text-sm flex items-center justify-center gap-1 mx-auto transition-colors">
+                            Create partner account
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ZONE 3: BENEFITS SECTION
+         Background: Great Wall/Great Wall of China
+         ============================================ -->
+    <section id="benefits" class="py-24 section-bg-greatwall border-t border-cyan-500/10 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-950/80 via-blue-900/50 to-blue-950/80"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-cyan-400 text-sm font-semibold tracking-wider uppercase drop-shadow-lg">Why Host With Us</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white drop-shadow-xl">Built for Professional Hosts</h2>
+                <p class="text-blue-100 text-lg max-w-2xl mx-auto drop-shadow-md">
+                    Everything you need to run a successful hospitality business in China, designed for international standards.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Higher Revenue</h3>
+                    <p class="text-blue-100/80 mb-4">Average 40% higher nightly rates than domestic platforms. Access affluent international travelers with 3x longer stays.</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>View revenue data</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="wallet" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Global Payments</h3>
+                    <p class="text-blue-100/80 mb-4">Accept 135 currencies. Direct deposit to Chinese bank accounts (RMB) or international accounts (USD/EUR/GBP).</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>See supported currencies</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="shield" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Host Protection</h3>
+                    <p class="text-blue-100/80 mb-4">¥5,000,000 property damage protection. Identity verification for all guests. 24/7 emergency support line.</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>Insurance details</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Tools</h3>
+                    <p class="text-blue-100/80 mb-4">AI-powered pricing recommendations. Auto-translation of guest messages. Calendar sync with Airbnb, Booking.com.</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>Explore tools</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="megaphone" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Global Marketing</h3>
+                    <p class="text-blue-100/80 mb-4">Featured placement to 2M+ monthly visitors. Professional photography included. SEO optimization in 12 languages.</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>Marketing support</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 scroll-reveal bg-blue-900/40">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/20">
+                        <i data-lucide="file-check" class="w-7 h-7 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Legal Compliance</h3>
+                    <p class="text-blue-100/80 mb-4">We handle foreign guest registration (PSB reporting), tax invoices (fapiao), and tourism license verification.</p>
+                    <div class="flex items-center gap-2 text-cyan-400 text-sm font-semibold cursor-pointer hover:text-cyan-300">
+                        <span>Compliance guide</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ZONE 4: HOW IT WORKS
+         Clean gradient background
+         ============================================ -->
+    <section id="how-it-works" class="py-24 bg-gradient-to-b from-blue-950 via-blue-900/50 to-blue-950 border-y border-cyan-500/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white">Three Steps to Your First Booking</h2>
+                <p class="text-blue-200 text-lg">From application to welcome mat in under 48 hours</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-16 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-cyan-500/50 via-cyan-500/50 to-cyan-500/20"></div>
+
+                <div class="relative scroll-reveal text-center md:text-left">
+                    <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 mx-auto md:mx-0 glow-cyan text-white">1</div>
+                    <h3 class="text-xl font-bold mb-3">Apply Online</h3>
+                    <p class="text-blue-200/80">Submit property details, license documentation, and banking information. Our team reviews within 24 hours.</p>
+                </div>
+
+                <div class="relative scroll-reveal text-center md:text-left">
+                    <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 mx-auto md:mx-0 glow-cyan text-white">2</div>
+                    <h3 class="text-xl font-bold mb-3">Get Verified</h3>
+                    <p class="text-blue-200/80">Virtual property inspection via video call. We help optimize your listing for international guests.</p>
+                </div>
+
+                <div class="relative scroll-reveal text-center md:text-left">
+                    <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-xl font-bold mb-6 relative z-10 mx-auto md:mx-0 glow-cyan text-white">3</div>
+                    <h3 class="text-xl font-bold mb-3">Start Hosting</h3>
+                    <p class="text-blue-200/80">Go live instantly. Access your dashboard to manage bookings, communicate with guests, and track earnings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ZONE 5: REQUIREMENTS
+         Background: Chinese traditional architecture/garden
+         ============================================ -->
+    <section id="requirements" class="py-24 section-bg-shanghai relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-900/90 to-blue-950/95"></div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="scroll-reveal">
+                <span class="text-cyan-400 text-sm font-semibold tracking-wider uppercase">Eligibility</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6 text-white">Who Can Apply?</h2>
+                <p class="text-blue-100 text-lg mb-8">
+                    We partner with professional property managers, individual hosts, and experience providers who meet our quality standards.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-xl glass-panel border border-cyan-500/10 bg-blue-900/30">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="home" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-white">Property Hosts</h4>
+                            <p class="text-sm text-blue-200">Apartments, villas, traditional courtyard homes (siheyuan), or unique stays. Must have legal right to sublet.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl glass-panel border border-cyan-500/10 bg-blue-900/30">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="users" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-white">Experience Providers</h4>
+                            <p class="text-sm text-blue-200">Guided tours, cooking classes, art workshops, outdoor adventures. Licensed guides preferred.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 rounded-xl glass-panel border border-cyan-500/10 bg-blue-900/30">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="building" class="w-5 h-5 text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 text-white">Property Management Companies</h4>
+                            <p class="text-sm text-blue-200">Manage 5+ properties? Get bulk onboarding, dedicated account manager, and API access.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-8 border border-cyan-500/20 bg-blue-900/40 backdrop-blur-xl scroll-reveal">
+                <h3 class="text-2xl font-bold mb-6 text-white">Required Documentation</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3 text-blue-100">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <span>Valid Chinese ID or Business License (营业执照)</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-blue-100">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <span>Property ownership certificate or lease agreement</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-blue-100">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <span>Bank account for receiving payments (支持支付宝/银行卡)</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-blue-100">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <span>Tourism license (if offering experiences)</span>
+                    </li>
+                    <li class="flex items-center gap-3 text-blue-100">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 flex-shrink-0"></i>
+                        <span>Fire safety inspection certificate (for properties)</span>
+                    </li>
+                </ul>
+
+                <div class="mt-8 p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="info" class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5"></i>
+                        <p class="text-sm text-cyan-100">
+                            Don't have all documents ready? Start your application and save progress. Our team will guide you through compliance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ZONE 6: EARNINGS CALCULATOR
+         Background: Chinese landscape/mountains
+         ============================================ -->
+    <section id="calculator" class="py-24 section-bg-landscape relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-950/90 via-blue-900/80 to-blue-950/90"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 scroll-reveal">
+            <h2 class="text-4xl font-bold mb-6 text-white drop-shadow-lg">Estimate Your Earnings</h2>
+            <div class="glass-panel rounded-2xl p-8 border border-cyan-500/20 bg-blue-900/40 backdrop-blur-xl">
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="text-left">
+                        <label class="block text-sm text-blue-300 mb-2">Property Type</label>
+                        <select id="calc-type" class="w-full p-3 rounded-lg bg-blue-950/50 border border-cyan-500/20 text-white focus:border-cyan-500 focus:outline-none" onchange="calculateEarnings()">
+                            <option value="apartment">City Apartment</option>
+                            <option value="villa">Suburban Villa</option>
+                            <option value="traditional">Traditional Home</option>
+                            <option value="experience">Experience/Tour</option>
+                        </select>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-sm text-blue-300 mb-2">Location Tier</label>
+                        <select id="calc-tier" class="w-full p-3 rounded-lg bg-blue-950/50 border border-cyan-500/20 text-white focus:border-cyan-500 focus:outline-none" onchange="calculateEarnings()">
+                            <option value="tier1">Tier 1 (Beijing/Shanghai)</option>
+                            <option value="tier2">Tier 2 (Hangzhou/Chengdu)</option>
+                            <option value="tier3">Tier 3 (Other cities)</option>
+                        </select>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-sm text-blue-300 mb-2">Monthly Bookings</label>
+                        <input type="number" id="calc-bookings" value="15" min="1" max="30" class="w-full p-3 rounded-lg bg-blue-950/50 border border-cyan-500/20 text-white focus:border-cyan-500 focus:outline-none" oninput="calculateEarnings()">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+                    <div class="p-4 rounded-xl bg-blue-950/30">
+                        <p class="text-sm text-blue-300 mb-1">Est. Monthly Revenue</p>
+                        <p class="text-3xl font-bold text-cyan-400" id="result-revenue">¥45,000</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-blue-950/30">
+                        <p class="text-sm text-blue-300 mb-1">Platform Fee (3%)</p>
+                        <p class="text-3xl font-bold text-blue-400" id="result-fee">¥1,350</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+                        <p class="text-sm text-cyan-300 mb-1">Your Take-Home</p>
+                        <p class="text-3xl font-bold text-white" id="result-net">¥43,650</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         ZONE 7: FOOTER
+         ============================================ -->
+    <footer class="border-t border-cyan-500/10 bg-blue-950/90 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="building-2" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">ChinaStay Partners</span>
+                    </div>
+                    <p class="text-blue-300 text-sm">The professional platform for hosting international guests in China.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-cyan-400">Partner Resources</h4>
+                    <ul class="space-y-2 text-sm text-blue-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Getting Started Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Photography Tips</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing Strategy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Guest Communication</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-cyan-400">Legal & Compliance</h4>
+                    <ul class="space-y-2 text-sm text-blue-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Host Agreement</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Insurance Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tax Obligations</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Safety Requirements</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-cyan-400">Support</h4>
+                    <ul class="space-y-2 text-sm text-blue-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Partner Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Account Manager</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Emergency Line</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community Forum</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-cyan-500/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-blue-400">© 2026 ChinaStay Partner Platform. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-blue-400 hover:text-cyan-400 transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-blue-400 hover:text-cyan-400 transition-colors"><i data-lucide="phone" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-blue-400 hover:text-cyan-400 transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         ZONE 8: ONBOARDING MODAL
+         ============================================ -->
+    <div id="modal-onboarding" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-blue-950/95 backdrop-blur-sm" onclick="closeOnboarding()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="glass-panel rounded-3xl w-full max-w-2xl border border-cyan-500/20 shadow-2xl bg-blue-900/40 transform scale-95 opacity-0 transition-all duration-300" id="onboarding-content">
+                
+                <!-- Header -->
+                <div class="p-8 border-b border-white/10">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-bold text-white">Partner Application</h2>
+                        <button onclick="closeOnboarding()" class="text-blue-400 hover:text-white transition-colors">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex-1 h-2 bg-blue-950/50 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full w-1/4 rounded-full" id="progress-bar"></div>
+                        </div>
+                        <span class="text-sm text-cyan-400 font-medium" id="step-indicator">Step 1 of 4</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Basic Info -->
+                <div class="onboarding-step active p-8" data-step="1">
+                    <h3 class="text-xl font-bold mb-6 text-white">Tell us about yourself</h3>
+                    <div class="space-y-5">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-blue-200 mb-2">First Name</label>
+                                <input type="text" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-blue-400/50" placeholder="Given name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-blue-200 mb-2">Last Name</label>
+                                <input type="text" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-blue-400/50" placeholder="Family name">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Business Email</label>
+                            <input type="email" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-blue-400/50" placeholder="you@company.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-blue-200 mb-2">Phone Number</label>
+                            <input type="tel" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-blue-400/50" placeholder="+86 138 0000 0000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Property Type -->
+                <div class="onboarding-step p-8" data-step="2">
+                    <h3 class="text-xl font-bold mb-6 text-white">What will you host?</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hostType" value="property" class="peer hidden">
+                            <div class="p-6 rounded-xl border border-cyan-500/20 bg-blue-950/30 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all hover:bg-white/5">
+                                <i data-lucide="home" class="w-8 h-8 text-cyan-400 mb-3"></i>
+                                <h4 class="font-bold mb-1 text-white">Property</h4>
+                                <p class="text-sm text-blue-300">Apartment, house, villa, or unique stay</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hostType" value="experience" class="peer hidden">
+                            <div class="p-6 rounded-xl border border-cyan-500/20 bg-blue-950/30 peer-checked:border-cyan-500 peer-checked:bg-cyan-500/10 transition-all hover:bg-white/5">
+                                <i data-lucide="compass" class="w-8 h-8 text-cyan-400 mb-3"></i>
+                                <h4 class="font-bold mb-1 text-white">Experience</h4>
+                                <p class="text-sm text-blue-300">Tours, classes, activities, or events</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-blue-200 mb-2">City/Region</label>
+                        <select class="input-field w-full px-4 py-3 rounded-xl text-white">
+                            <option>Shanghai</option>
+                            <option>Beijing</option>
+                            <option>Hangzhou</option>
+                            <option>Suzhou</option>
+                            <option>Chengdu</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Documentation -->
+                <div class="onboarding-step p-8" data-step="3">
+                    <h3 class="text-xl font-bold mb-6 text-white">Upload Documents</h3>
+                    <div class="space-y-4">
+                        <div class="border-2 border-dashed border-cyan-500/30 rounded-xl p-8 text-center hover:border-cyan-500/50 transition-colors cursor-pointer bg-blue-950/20">
+                            <i data-lucide="upload-cloud" class="w-10 h-10 text-cyan-400 mx-auto mb-3"></i>
+                            <p class="text-sm font-medium mb-1 text-white">ID or Business License</p>
+                            <p class="text-xs text-blue-400">PDF, JPG, or PNG (max 10MB)</p>
+                        </div>
+                        <div class="border-2 border-dashed border-cyan-500/30 rounded-xl p-8 text-center hover:border-cyan-500/50 transition-colors cursor-pointer bg-blue-950/20">
+                            <i data-lucide="upload-cloud" class="w-10 h-10 text-cyan-400 mx-auto mb-3"></i>
+                            <p class="text-sm font-medium mb-1 text-white">Property Photos (min 5)</p>
+                            <p class="text-xs text-blue-400">High resolution recommended</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review -->
+                <div class="onboarding-step p-8" data-step="4">
+                    <div class="text-center py-8">
+                        <div class="w-20 h-20 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="check-circle" class="w-10 h-10 text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">Application Submitted!</h3>
+                        <p class="text-blue-200 mb-6">Our team will review your application within 24 hours. Check your email for updates.</p>
+                        <div class="glass-panel rounded-xl p-4 max-w-sm mx-auto text-left border border-cyan-500/10">
+                            <p class="text-sm text-blue-300 mb-2">Application ID: <span class="text-cyan-400 font-mono">CS-2026-8842</span></p>
+                            <p class="text-sm text-blue-300">Submitted: <span id="submission-time">Just now</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="p-8 border-t border-white/10 flex justify-between">
+                    <button onclick="prevStep()" id="btn-prev" class="px-6 py-3 rounded-xl border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 transition-all hidden">
+                        Back
+                    </button>
+                    <div class="ml-auto">
+                        <button onclick="nextStep()" id="btn-next" class="px-8 py-3 btn-primary rounded-xl font-bold text-white">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         ZONE 9: JAVASCRIPT
+         ============================================ -->
+    <script>
+        lucide.createIcons();
+
+        // Scroll Functions
+        function scrollToLogin() {
+            document.getElementById('vendor-login').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function scrollToCalculator() {
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Login Handler
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin inline mr-2"></i> Signing in...';
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Access Dashboard';
+                alert('Redirecting to partner dashboard...');
+            }, 1500);
+        }
+
+        // Onboarding Modal Logic
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function startOnboarding() {
+            const modal = document.getElementById('modal-onboarding');
+            const content = document.getElementById('onboarding-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            updateStep();
+        }
+
+        function closeOnboarding() {
+            const modal = document.getElementById('modal-onboarding');
+            const content = document.getElementById('onboarding-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                currentStep = 1;
+                updateStep();
+            }, 300);
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStep();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStep();
+            }
+        }
+
+        function updateStep() {
+            document.querySelectorAll('.onboarding-step').forEach(step => step.classList.remove('active'));
+            document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+            
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('step-indicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+            
+            document.getElementById('btn-prev').classList.toggle('hidden', currentStep === 1);
+            
+            const nextBtn = document.getElementById('btn-next');
+            if (currentStep === totalSteps) {
+                nextBtn.textContent = 'Go to Dashboard';
+                nextBtn.onclick = () => alert('Redirecting to dashboard...');
+            } else {
+                nextBtn.textContent = 'Continue';
+                nextBtn.onclick = nextStep;
+            }
+
+            if (currentStep === 4) {
+                document.getElementById('submission-time').textContent = new Date().toLocaleString();
+            }
+            lucide.createIcons();
+        }
+
+        // Earnings Calculator
+        function calculateEarnings() {
+            const type = document.getElementById('calc-type').value;
+            const tier = document.getElementById('calc-tier').value;
+            const bookings = parseInt(document.getElementById('calc-bookings').value) || 0;
+
+            const rates = {
+                apartment: { tier1: 800, tier2: 500, tier3: 300 },
+                villa: { tier1: 2500, tier2: 1500, tier3: 800 },
+                traditional: { tier1: 1200, tier2: 800, tier3: 400 },
+                experience: { tier1: 600, tier2: 400, tier3: 250 }
+            };
+
+            const nightlyRate = rates[type][tier];
+            const revenue = nightlyRate * bookings;
+            const fee = revenue * 0.03;
+            const net = revenue - fee;
+
+            document.getElementById('result-revenue').textContent = `¥${revenue.toLocaleString()}`;
+            document.getElementById('result-fee').textContent = `¥${fee.toLocaleString()}`;
+            document.getElementById('result-net').textContent = `¥${net.toLocaleString()}`;
+        }
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Initialize
+        calculateEarnings();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-blue-950/90', 'backdrop-blur-xl');
+            } else {
+                nav.classList.remove('bg-blue-950/90', 'backdrop-blur-xl');
+            }
+        });
+    </script>
+</body>
+</html>
